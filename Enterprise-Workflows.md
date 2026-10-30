@@ -212,4 +212,4 @@ ArgusAI 可以把资产信息、接口、流量、日志和样本组织成连续
 
 - 操作：[Agent 与会话](Agent-and-Sessions)、[自动化](Automation)、[Web 审计与代理](Web-Audit-and-Proxy)、[逆向工作台](Reverse-Workbench)。
 - 数据与权限：[数据边界](Data-and-Safety)。
-- 工作流技能：[主动防护](https://github.com/HG-ha/Argusai/blob/main/argusai/skills/proactive-defense/SKILL.md)、[网络分诊](https://github.com/HG-ha/Argusai/blob/main/argusai/skills/network-triage/SKILL.md)、[授权验证](https://github.com/HG-ha/Argusai/blob/main/argusai/skills/authorized-pentest/SKILL.md)、[影响评估](https://github.com/HG-ha/Argusai/blob/main/argusai/skills/post-exploit-assessment/SKILL.md)。
+- 工作流技能：[主动防护](https://github.com/HG-ha/Argusai/blob/ee7a8da7fd238b9f512c4aad0335129549435152/argusai/skills/proactive-defense/SKILL.md)、[网络分诊](https://github.com/HG-ha/Argusai/blob/ee7a8da7fd238b9f512c4aad0335129549435152/argusai/skills/network-triage/SKILL.md)、[授权验证](https://github.com/HG-ha/Argusai/blob/ee7a8da7fd238b9f512c4aad0335129549435152/argusai/skills/authorized-pentest/SKILL.md)、[影响评估](https://github.com/HG-ha/Argusai/blob/ee7a8da7fd238b9f512c4aad0335129549435152/argusai/skills/post-exploit-assessment/SKILL.md)。

@@ -1,6 +1,6 @@
 # 架构与开发
 
-[文档首页](Home) · [工程规约](https://github.com/HG-ha/Argusai/blob/main/AGENTS.md) · [构建与发布](Build-and-Release)
+[文档首页](Home) · [工程规约](https://github.com/HG-ha/Argusai/blob/ee7a8da7fd238b9f512c4aad0335129549435152/AGENTS.md) · [构建与发布](Build-and-Release)
 
 本页帮助开发者找到修改入口。公开使用说明放在 `wiki/`，运行时读取的技能放在 `argusai/skills/`；被忽略的 `docs/` 用于本地工程补充，不能作为公开安装和使用指南的唯一来源。
 
@@ -39,11 +39,11 @@ flowchart TB
 
 Check 是异步生成器，产出标准化 Finding。HTTP、并发、浏览器和共享上下文应使用现有抽象，避免另起不受约束的网络执行路径。
 
-新增 Check 前先查看 [check.py](https://github.com/HG-ha/Argusai/blob/main/argusai/core/check.py) 和已有实现，使用 `@register`，并在 [checks/__init__.py](https://github.com/HG-ha/Argusai/blob/main/argusai/checks/__init__.py) 导入。既有 Check ID 会进入持久任务，不能随意改名。
+新增 Check 前先查看 [check.py](https://github.com/HG-ha/Argusai/blob/ee7a8da7fd238b9f512c4aad0335129549435152/argusai/core/check.py) 和已有实现，使用 `@register`，并在 [checks/__init__.py](https://github.com/HG-ha/Argusai/blob/ee7a8da7fd238b9f512c4aad0335129549435152/argusai/checks/__init__.py) 导入。既有 Check ID 会进入持久任务，不能随意改名。
 
 ## Agent 链路
 
-[AssistantSession](https://github.com/HG-ha/Argusai/blob/main/argusai/core/assistant/session.py) 组合聊天循环、工具执行、预算、记忆和 UI blocks 等模块。工具目录与 schema 渐进加载；工具名称与参数需要保持历史会话可重放。
+[AssistantSession](https://github.com/HG-ha/Argusai/blob/ee7a8da7fd238b9f512c4aad0335129549435152/argusai/core/assistant/session.py) 组合聊天循环、工具执行、预算、记忆和 UI blocks 等模块。工具目录与 schema 渐进加载；工具名称与参数需要保持历史会话可重放。
 
 GUI 和其他宿主通过适配层调用运行时。模型提供者、会话选择和工具执行有不同职责，修改一层时需要确认另一层是否仍按契约工作。对话的自动审批和模型选择按会话保存，全局默认值只负责初始化新对话。
 
@@ -51,7 +51,7 @@ GUI 和其他宿主通过适配层调用运行时。模型提供者、会话选�
 
 ## 前后端契约
 
-[api.js](https://github.com/HG-ha/Argusai/blob/main/argusai/webui/src/api.js) 中 `call("method")` 的名字必须有对应 Python `Api` 方法。公开导出、GUI 入口、`settings_mgr`、数据目录名、Finding 指纹和工具 schema 的稳定性要求见 [AGENTS.md](https://github.com/HG-ha/Argusai/blob/main/AGENTS.md)。
+[api.js](https://github.com/HG-ha/Argusai/blob/ee7a8da7fd238b9f512c4aad0335129549435152/argusai/webui/src/api.js) 中 `call("method")` 的名字必须有对应 Python `Api` 方法。公开导出、GUI 入口、`settings_mgr`、数据目录名、Finding 指纹和工具 schema 的稳定性要求见 [AGENTS.md](https://github.com/HG-ha/Argusai/blob/ee7a8da7fd238b9f512c4aad0335129549435152/AGENTS.md)。
 
 修改 bridge 方法时，要同时核对 Python、JS 和所有调用处。优先修改所属 mixin，避免把所有功能重新堆回一个文件。
 

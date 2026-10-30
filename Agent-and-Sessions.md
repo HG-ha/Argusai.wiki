@@ -158,6 +158,16 @@ uv run argusai chat --session audit-review --once --timeout 172800 "按该会话
 
 会话记录、待办、证据与任务元数据会落盘。重新打开对话后，先确认模型、审批开关和待办是否符合预期，再要求 Agent 根据最近检查点继续。应用重启后的历史可查看，不应据此假设所有进程和浏览器连接仍在运行。
 
+### 编辑、导入与导出对话上下文
+
+在 Agent 对话顶部的会话标签上点击右键，可以选择 **编辑上下文**、**导入上下文**或 **导出上下文**。这里的上下文不是一段附加备注，而是当前会话下一轮会交给模型的对话历史。
+
+- **编辑上下文**以对话形式列出用户与 Agent 消息。每条消息可以单独修改角色和正文，也可以上移、下移、删除，或在任意时候追加新的用户/Agent 消息。
+- **导入上下文**支持 ArgusAI 导出的 JSON，以及按 `## User` / `## Assistant`（也支持 `Agent`、`用户`、`助手`）分段的 Markdown。导入后先进入对话编辑器预览，只有点击保存才会改写当前会话。
+- **导出上下文**默认生成可再次导入的 JSON；在文件选择器中使用 `.md`、`.markdown` 或 `.txt` 后缀可以导出便于阅读的分段文本。
+
+保存会重写模型可见的会话历史，并根据新消息重新生成会话记忆。原有附件、工具调用和结构化卡片不能在纯文本对话编辑器中无损修改；存在这些内容时界面会显示提示，保存后只保留可见角色与文本。任务、证据、待办和会话沙箱文件不会因此删除。会话正在运行或等待工具确认时，应先停止执行或处理确认，再编辑上下文。
+
 ```text
 读取本对话最近的待办和检查点，先说明哪些工作已完成、哪些材料仍可用。
 继续下一项未完成工作，不重复已完成步骤；遇到失效连接或缺失文件先报告。
@@ -189,18 +199,18 @@ uv run argusai chat --session audit-review --once --timeout 172800 "按该会话
 
 ## 本页源码依据
 
-- [悬浮球、当前页面与材料引用](https://github.com/HG-ha/Argusai/blob/main/argusai/webui/src/components/App.vue)
-- [对话面板、快捷键与消息上下文](https://github.com/HG-ha/Argusai/blob/main/argusai/webui/src/components/AssistantPanel.vue)
-- [会话管理入口](https://github.com/HG-ha/Argusai/blob/main/argusai/webui/src/components/AssistantSessionsPanel.vue)
-- [两入口共享的会话标签状态](https://github.com/HG-ha/Argusai/blob/main/argusai/webui/src/composables/useAssistantTabs.js)
-- [应用页面状态发布](https://github.com/HG-ha/Argusai/blob/main/argusai/webui/src/composables/useUiContextPublisher.js)
-- [任务、逆向样本与应用状态快照](https://github.com/HG-ha/Argusai/blob/main/argusai/core/workspace/app_snapshot.py)
-- [单轮时长、进展保护与调用循环](https://github.com/HG-ha/Argusai/blob/main/argusai/core/assistant/session_loop_control.py)
-- [后台工具任务](https://github.com/HG-ha/Argusai/blob/main/argusai/core/assistant/background_jobs.py)
-- [CLI 对话与超时](https://github.com/HG-ha/Argusai/blob/main/argusai/cli/commands/chat.py)
-- [会话持久化与会话模型选择](https://github.com/HG-ha/Argusai/blob/main/argusai/core/assistant/session.py)
-- [对话审批桥接](https://github.com/HG-ha/Argusai/blob/main/argusai/gui/assistant_tools.py)
-- [会话初始化与全局默认值](https://github.com/HG-ha/Argusai/blob/main/argusai/gui/assistant_sessions.py)
-- [会话沙盒技能](https://github.com/HG-ha/Argusai/blob/main/argusai/skills/session-sandbox-workflow/SKILL.md)
+- [悬浮球、当前页面与材料引用](https://github.com/HG-ha/Argusai/blob/ee7a8da7fd238b9f512c4aad0335129549435152/argusai/webui/src/components/App.vue)
+- [对话面板、快捷键与消息上下文](https://github.com/HG-ha/Argusai/blob/ee7a8da7fd238b9f512c4aad0335129549435152/argusai/webui/src/components/AssistantPanel.vue)
+- [会话管理入口](https://github.com/HG-ha/Argusai/blob/ee7a8da7fd238b9f512c4aad0335129549435152/argusai/webui/src/components/AssistantSessionsPanel.vue)
+- [两入口共享的会话标签状态](https://github.com/HG-ha/Argusai/blob/ee7a8da7fd238b9f512c4aad0335129549435152/argusai/webui/src/composables/useAssistantTabs.js)
+- [应用页面状态发布](https://github.com/HG-ha/Argusai/blob/ee7a8da7fd238b9f512c4aad0335129549435152/argusai/webui/src/composables/useUiContextPublisher.js)
+- [任务、逆向样本与应用状态快照](https://github.com/HG-ha/Argusai/blob/ee7a8da7fd238b9f512c4aad0335129549435152/argusai/core/workspace/app_snapshot.py)
+- [单轮时长、进展保护与调用循环](https://github.com/HG-ha/Argusai/blob/ee7a8da7fd238b9f512c4aad0335129549435152/argusai/core/assistant/session_loop_control.py)
+- [后台工具任务](https://github.com/HG-ha/Argusai/blob/ee7a8da7fd238b9f512c4aad0335129549435152/argusai/core/assistant/background_jobs.py)
+- [CLI 对话与超时](https://github.com/HG-ha/Argusai/blob/ee7a8da7fd238b9f512c4aad0335129549435152/argusai/cli/commands/chat.py)
+- [会话持久化与会话模型选择](https://github.com/HG-ha/Argusai/blob/ee7a8da7fd238b9f512c4aad0335129549435152/argusai/core/assistant/session.py)
+- [对话审批桥接](https://github.com/HG-ha/Argusai/blob/ee7a8da7fd238b9f512c4aad0335129549435152/argusai/gui/assistant_tools.py)
+- [会话初始化与全局默认值](https://github.com/HG-ha/Argusai/blob/ee7a8da7fd238b9f512c4aad0335129549435152/argusai/gui/assistant_sessions.py)
+- [会话沙盒技能](https://github.com/HG-ha/Argusai/blob/ee7a8da7fd238b9f512c4aad0335129549435152/argusai/skills/session-sandbox-workflow/SKILL.md)
 
 继续阅读：[Web 审计与代理](Web-Audit-and-Proxy) · [企业工作流](Enterprise-Workflows) · [数据与安全](Data-and-Safety)

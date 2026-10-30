@@ -101,9 +101,9 @@ CLI 可使用 `argusai reverse list`、`argusai reverse toolchain` 等命令查�
 
 ## 本页源码依据
 
-- [ReverseJob GUI 桥接](https://github.com/HG-ha/Argusai/blob/main/argusai/gui/reverse.py)
-- [移动逆向技能](https://github.com/HG-ha/Argusai/blob/main/argusai/skills/mobile-reverse/SKILL.md)
-- [二进制分诊技能](https://github.com/HG-ha/Argusai/blob/main/argusai/skills/binary-triage/SKILL.md)
-- [工具链探测](https://github.com/HG-ha/Argusai/blob/main/argusai/core/reverse/toolchain.py)
+- [ReverseJob GUI 桥接](https://github.com/HG-ha/Argusai/blob/ee7a8da7fd238b9f512c4aad0335129549435152/argusai/gui/reverse.py)
+- [移动逆向技能](https://github.com/HG-ha/Argusai/blob/ee7a8da7fd238b9f512c4aad0335129549435152/argusai/skills/mobile-reverse/SKILL.md)
+- [二进制分诊技能](https://github.com/HG-ha/Argusai/blob/ee7a8da7fd238b9f512c4aad0335129549435152/argusai/skills/binary-triage/SKILL.md)
+- [工具链探测](https://github.com/HG-ha/Argusai/blob/ee7a8da7fd238b9f512c4aad0335129549435152/argusai/core/reverse/toolchain.py)
 
 继续阅读：[数据与安全](Data-and-Safety) · [企业工作流](Enterprise-Workflows) · [故障排查](Troubleshooting)

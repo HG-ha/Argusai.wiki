@@ -206,9 +206,9 @@ uv run argusai cron --help
 
 ## 本页源码依据
 
-- [任务模型与调度](https://github.com/HG-ha/Argusai/blob/main/argusai/core/assistant/cron.py)
-- [Webhook 与文件变化触发](https://github.com/HG-ha/Argusai/blob/main/argusai/core/assistant/cron_triggers.py)
-- [定时任务界面](https://github.com/HG-ha/Argusai/blob/main/argusai/webui/src/components/CronPanel.vue)
-- [续跑与授权技能](https://github.com/HG-ha/Argusai/blob/main/argusai/skills/assistant-cron/SKILL.md)
+- [任务模型与调度](https://github.com/HG-ha/Argusai/blob/ee7a8da7fd238b9f512c4aad0335129549435152/argusai/core/assistant/cron.py)
+- [Webhook 与文件变化触发](https://github.com/HG-ha/Argusai/blob/ee7a8da7fd238b9f512c4aad0335129549435152/argusai/core/assistant/cron_triggers.py)
+- [定时任务界面](https://github.com/HG-ha/Argusai/blob/ee7a8da7fd238b9f512c4aad0335129549435152/argusai/webui/src/components/CronPanel.vue)
+- [续跑与授权技能](https://github.com/HG-ha/Argusai/blob/ee7a8da7fd238b9f512c4aad0335129549435152/argusai/skills/assistant-cron/SKILL.md)
 
 继续阅读：[企业工作流](Enterprise-Workflows) · [集成](Integrations) · [故障排查](Troubleshooting)

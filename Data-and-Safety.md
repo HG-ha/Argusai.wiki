@@ -29,7 +29,7 @@
 | `proxy/` | 代理相关数据 |
 | `logs/` | 运行日志 |
 
-路径定义见 [core/paths.py](https://github.com/HG-ha/Argusai/blob/main/argusai/core/paths.py)。备份应包括设置文件和需要保留的数据，不要只复制源码目录。
+路径定义见 [core/paths.py](https://github.com/HG-ha/Argusai/blob/ee7a8da7fd238b9f512c4aad0335129549435152/argusai/core/paths.py)。备份应包括设置文件和需要保留的数据，不要只复制源码目录。
 
 ## 迁移与备份
 

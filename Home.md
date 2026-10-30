@@ -1,8 +1,8 @@
 # ArgusAI 使用文档
 
-[项目首页](https://github.com/HG-ha/Argusai/blob/main/README.md) · [English introduction](https://github.com/HG-ha/Argusai/blob/main/README.en.md) · [项目仓库](https://github.com/HG-ha/Argusai) · [达瓦科技](https://dawahezhi.com/)
+[项目首页](https://github.com/HG-ha/Argusai/blob/ee7a8da7fd238b9f512c4aad0335129549435152/README.md) · [English introduction](https://github.com/HG-ha/Argusai/blob/ee7a8da7fd238b9f512c4aad0335129549435152/README.en.md) · [项目仓库](https://github.com/HG-ha/Argusai) · [达瓦科技](https://dawahezhi.com/)
 
-这里是 ArgusAI `0.1.0` 的用户指南。**把目标交给 Agent，让它在 ArgusAI 中完成工作。** 扫描、代理、浏览器、逆向、知识与定时任务围绕同一个 Agent 工作流组织：你说明目标和范围，Agent 选择工具、推进步骤、保存证据并交付结果。
+这里是 ArgusAI `0.1.4` 的用户指南。**把目标交给 Agent，让它在 ArgusAI 中完成工作。** 扫描、代理、浏览器、逆向、知识与定时任务围绕同一个 Agent 工作流组织：你说明目标和范围，Agent 选择工具、推进步骤、保存证据并交付结果。
 
 从应用内的悬浮球唤出助手，或进入 **Agent 对话** 管理完整会话。Agent 能结合当前页面、任务和工作状态继续协助；各功能页面用于观察执行、核对证据和需要时介入。两种入口的用法见 [Agent 与会话](Agent-and-Sessions)。
 
@@ -48,7 +48,7 @@
 | 开发与分发 | [架构与开发](Architecture-and-Development) · [构建与发布](Build-and-Release) · [Wiki 维护](Wiki-Maintenance) |
 | 数据与权限 | [数据与执行边界](Data-and-Safety) |
 
-本文档当前以中文为主。英文产品介绍与运行入口见 [README.en.md](https://github.com/HG-ha/Argusai/blob/main/README.en.md)。源码版本、运行环境和外部工具不同，具体命令以对应子命令的 `--help` 为准。
+本文档当前以中文为主。英文产品介绍与运行入口见 [README.en.md](https://github.com/HG-ha/Argusai/blob/ee7a8da7fd238b9f512c4aad0335129549435152/README.en.md)。源码版本、运行环境和外部工具不同，具体命令以对应子命令的 `--help` 为准。
 
 ## 文档与 GitHub Wiki
 
