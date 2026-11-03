@@ -51,7 +51,7 @@
 
 启动带调试端口的浏览器和真正建立附着连接是两个步骤。需要重启真实浏览器的操作可能关闭用户当前窗口，应先保存草稿并确认影响。已有用户自行启动的调试实例时，应直接连接，避免不必要重启。
 
-真实浏览器附着在同一进程内共享，相关 Agent 工具和成员可能使用同一浏览器。多个角色并行时应约定标签页与控制权，避免争抢。详细行为见[浏览器附着技能](https://github.com/HG-ha/Argusai/blob/ee7a8da7fd238b9f512c4aad0335129549435152/argusai/skills/browser-attach-workflow/SKILL.md)。
+真实浏览器附着在同一进程内共享，相关 Agent 工具和成员可能使用同一浏览器。多个角色并行时应约定标签页与控制权，避免争抢。详细行为见[浏览器附着技能](https://github.com/HG-ha/Argusai/blob/main/argusai/skills/browser-attach-workflow/SKILL.md)。
 
 ## 优先分析已有流量
 
@@ -94,9 +94,9 @@ CLI 可在一个终端运行代理，在另一个终端控制断点。操作语�
 
 ## 本页源码依据
 
-- [内置检查注册](https://github.com/HG-ha/Argusai/blob/ee7a8da7fd238b9f512c4aad0335129549435152/argusai/checks/__init__.py)
-- [扫描工作流](https://github.com/HG-ha/Argusai/blob/ee7a8da7fd238b9f512c4aad0335129549435152/argusai/skills/security-workflow/SKILL.md)
-- [代理设置、捕获与限制](https://github.com/HG-ha/Argusai/blob/ee7a8da7fd238b9f512c4aad0335129549435152/argusai/skills/proxy-guide/SKILL.md)
-- [断点实现](https://github.com/HG-ha/Argusai/blob/ee7a8da7fd238b9f512c4aad0335129549435152/argusai/core/security/proxy_breakpoint.py)
+- [内置检查注册](https://github.com/HG-ha/Argusai/blob/main/argusai/checks/__init__.py)
+- [扫描工作流](https://github.com/HG-ha/Argusai/blob/main/argusai/skills/security-workflow/SKILL.md)
+- [代理设置、捕获与限制](https://github.com/HG-ha/Argusai/blob/main/argusai/skills/proxy-guide/SKILL.md)
+- [断点实现](https://github.com/HG-ha/Argusai/blob/main/argusai/core/security/proxy_breakpoint.py)
 
 继续阅读：[逆向工作台](Reverse-Workbench) · [自动巡检](Automation) · [故障排查](Troubleshooting)

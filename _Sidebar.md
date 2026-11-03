@@ -5,8 +5,10 @@
 ### 开始使用
 
 - [快速开始](Quick-Start)
+- [桌面图文入门](GUI-Guide)
 - [安装与环境](Installation)
 - [命令行参考](CLI-Reference)
+- [CLI 完整参数表](CLI-Options)
 
 ### 日常工作
 

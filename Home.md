@@ -1,8 +1,8 @@
 # ArgusAI 使用文档
 
-[项目首页](https://github.com/HG-ha/Argusai/blob/ee7a8da7fd238b9f512c4aad0335129549435152/README.md) · [English introduction](https://github.com/HG-ha/Argusai/blob/ee7a8da7fd238b9f512c4aad0335129549435152/README.en.md) · [项目仓库](https://github.com/HG-ha/Argusai) · [达瓦科技](https://dawahezhi.com/)
+[项目首页](https://github.com/HG-ha/Argusai/blob/main/README.md) · [English introduction](https://github.com/HG-ha/Argusai/blob/main/README.en.md) · [项目仓库](https://github.com/HG-ha/Argusai) · [达瓦科技](https://dawahezhi.com/)
 
-这里是 ArgusAI `0.1.4` 的用户指南。**把目标交给 Agent，让它在 ArgusAI 中完成工作。** 扫描、代理、浏览器、逆向、知识与定时任务围绕同一个 Agent 工作流组织：你说明目标和范围，Agent 选择工具、推进步骤、保存证据并交付结果。
+这里是 ArgusAI `0.1.7` 的用户指南。**把目标交给 Agent，让它在 ArgusAI 中完成工作。** 扫描、代理、浏览器、逆向、知识与定时任务围绕同一个 Agent 工作流组织：你说明目标和范围，Agent 选择工具、推进步骤、保存证据并交付结果。
 
 从应用内的悬浮球唤出助手，或进入 **Agent 对话** 管理完整会话。Agent 能结合当前页面、任务和工作状态继续协助；各功能页面用于观察执行、核对证据和需要时介入。两种入口的用法见 [Agent 与会话](Agent-and-Sessions)。
 
@@ -14,8 +14,9 @@
 | 你现在的情况 | 从这里开始 | 完成后应得到什么 |
 | --- | --- | --- |
 | 第一次使用 | [快速开始](Quick-Start) | 能启动、能对话、能找到第一份任务结果 |
+| 想跟着界面操作 | [桌面图文入门](GUI-Guide) | 配置模型、开始对话、使用悬浮球，再接通渠道与定时任务 |
 | 需要安装或配置环境 | [安装与环境](Installation) | 明确桌面依赖、模型端点、浏览器和工具路径 |
-| 想从终端工作 | [命令行参考](CLI-Reference) | 能选择合适的命令，运行扫描、对话或后台服务 |
+| 想从终端工作 | [完整命令手册](CLI-Reference) · [参数表](CLI-Options) | 从模型与渠道配置开始，运行任务、接续对话并取得产物 |
 | 一个复杂任务需要连续运行数十小时 | [单轮长时间执行](Agent-and-Sessions#%E5%8D%95%E8%BD%AE%E9%95%BF%E6%97%B6%E9%97%B4%E6%89%A7%E8%A1%8C%E4%B8%8E%E4%B8%89%E7%A7%8D%E6%8C%81%E7%BB%AD%E6%96%B9%E5%BC%8F) | 能配置时长、组织待办与检查点，并跟踪阶段证据 |
 | 想持续巡检或续跑 | [自动化与持续执行](Automation) | 能选择触发方式、执行对话、授权和通知策略 |
 
@@ -41,14 +42,14 @@
 
 | 类别 | 页面 |
 | --- | --- |
-| 开始使用 | [快速开始](Quick-Start) · [安装与环境](Installation) |
+| 开始使用 | [快速开始](Quick-Start) · [桌面图文入门](GUI-Guide) · [安装与环境](Installation) |
 | 日常工作 | [Agent 与会话](Agent-and-Sessions) · [Web 审计与代理](Web-Audit-and-Proxy) · [逆向工作台](Reverse-Workbench) |
 | 持续运行 | [自动化](Automation) · [集成](Integrations) · [企业工作流](Enterprise-Workflows) |
-| 终端与维护 | [CLI 参考](CLI-Reference) · [故障排查](Troubleshooting) |
+| 终端与维护 | [完整命令手册](CLI-Reference) · [CLI 参数表](CLI-Options) · [故障排查](Troubleshooting) |
 | 开发与分发 | [架构与开发](Architecture-and-Development) · [构建与发布](Build-and-Release) · [Wiki 维护](Wiki-Maintenance) |
 | 数据与权限 | [数据与执行边界](Data-and-Safety) |
 
-本文档当前以中文为主。英文产品介绍与运行入口见 [README.en.md](https://github.com/HG-ha/Argusai/blob/ee7a8da7fd238b9f512c4aad0335129549435152/README.en.md)。源码版本、运行环境和外部工具不同，具体命令以对应子命令的 `--help` 为准。
+本文档当前以中文为主。英文产品介绍与运行入口见 [README.en.md](https://github.com/HG-ha/Argusai/blob/main/README.en.md)。源码版本、运行环境和外部工具不同，具体命令以对应子命令的 `--help` 为准。
 
 ## 文档与 GitHub Wiki
 
