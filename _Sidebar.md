@@ -15,6 +15,7 @@
 ### 日常工作
 
 - [Agent 与会话](Agent-and-Sessions)
+- [有状态工具与连续操作](Agent-and-Sessions#%E6%9C%89%E7%8A%B6%E6%80%81%E5%B7%A5%E5%85%B7%E4%B8%8E%E8%BF%9E%E7%BB%AD%E6%93%8D%E4%BD%9C)
 - [跨会话长期记忆](Agent-and-Sessions#%E8%B7%A8%E4%BC%9A%E8%AF%9D%E9%95%BF%E6%9C%9F%E8%AE%B0%E5%BF%86%E4%B8%8E%E6%9D%90%E6%96%99%E6%89%BF%E6%8E%A5)
 - [Web 审计与代理](Web-Audit-and-Proxy)
 - [逆向工作台](Reverse-Workbench)
