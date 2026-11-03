@@ -1,4 +1,6 @@
-## ArgusAI Wiki
+<a id="argusai-wiki"></a>
+
+## ArgusAI 使用文档
 
 [文档首页](Home)
 
@@ -8,7 +10,7 @@
 - [桌面图文入门](GUI-Guide)
 - [安装与环境](Installation)
 - [命令行参考](CLI-Reference)
-- [CLI 完整参数表](CLI-Options)
+- [命令行完整参数表](CLI-Options)
 
 ### 日常工作
 
