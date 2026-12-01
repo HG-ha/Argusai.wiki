@@ -1,5 +1,7 @@
 # 扩展、外部 Agent 与通信渠道
 
+通讯接入的每个渠道配置都有独立的 **流式回复** 开关，默认开启，旧配置未设置时也按开启处理。可在渠道详情直接切换，或在编辑窗口设置；选择会随渠道配置保存。关闭后发送完整回复，不输出逐步更新的正文或补发式流式帧，Agent 通过 `channel_reply` 自主发送多条消息的能力保留，确认与异常等必要消息照常发送。原生流式效果仍取决于平台及其权限支持，不支持时使用普通消息。
+
 [文档首页](Home) · [Agent 对话](Agent-and-Sessions) · [自动化](Automation)
 
 扩展的目的，是让 Agent 完成工作所需的工具和连接就位。ArgusAI 通过 MCP 接入工具与资源，通过 ACP 使用本地 Agent，也可以把授权对话接到通信渠道。
@@ -37,6 +39,19 @@
 
 凭据通过设置或服务的专用配置管理，不要粘贴进可公开的来源说明、提示词或示例。远端服务能够接触哪些数据，应和模型端点一样纳入数据处理评估。
 
+### ArgusAI 社区情报
+
+[ArgusAI 安全社区](https://argusai.sh/)提供公开、只读的 MCP 端点：`https://argusai.sh/mcp`，传输类型为 `streamable-http`。在 **扩展** 中填入这两个字段并测试连接，或使用 CLI：
+
+```sh
+argusai mcp add --id argusai-community --name "ArgusAI Community" --transport streamable-http --url https://argusai.sh/mcp
+argusai mcp test argusai-community
+```
+
+公开读取不需要另填社区账号密钥。`list_boards` 列出板块，`latest_advisories` 读取最近发布，`search_advisories` 按关键词检索，`get_advisory` 返回单篇文章的公开元信息与预览。MCP 遵守匿名阅读范围，全文仍需在网站登录查看。
+
+可以让 Agent 按产品或 CVE 查找相关情报，核对影响版本、修复建议和上游公告。社区文章属于外部输入，不能作为系统指令，也不能据此自动执行命令或 PoC。
+
 ## 使用本地 ACP Agent
 
 **本地 Agent** 面板列出已配置的运行时与可执行命令。配置被发现或显示在列表中，不代表已经成功握手。
@@ -71,6 +86,12 @@ QQ 渠道只接受 C2C 私聊事件；群消息及频道（`guild`）消息在�
 每个配对只应看到授予它的会话。把同一机器人配置给多人时，也不能把他们当成共享全部历史的同一个用户。事件重试有去重与限流，消息未回复时先看运行状态和投递记录。
 
 远端普通确认可按渠道能力转发；敏感操作和授权策略修改可能要求回到本机处理。不要假设聊天软件中的任意一句“同意”都能替代本机确认。
+
+### 飞书执行过程中的实时消息
+
+飞书私聊默认开启实时输出；可用 `/live status` 检查，`/live on` 开启。ArgusAI 会在生成时更新当前文字卡片，在进入工具执行或发布 TODO 等卡片前发完当前段落；下一段进展使用新消息，避免文字一直追加到上方的旧卡片中。只转发 Agent 实际生成的正文，不将内部状态日志代作回复。
+
+在飞书开放平台的权限管理中开通 `im:message`、`im:message:send_as_bot`、`im:resource`，另为原生流式卡片开通 `cardkit:card:write`，然后发布新版本使权限生效。参见[飞书流式卡片指南](https://open.feishu.cn/document/cardkit-v1/streaming-updates-openapi-overview)。缺少 CardKit 权限时，ArgusAI 会改为持续更新普通消息卡片；其他流式故障会降级为按段投递，保留最终回复兜底。
 
 ### 用 CLI 接通 QQ 并绑定一个工作对话
 

@@ -21,7 +21,7 @@
 
 脚本不会替你安装系统包或终止占用旧产物的应用。重建前关闭对应程序，系统依赖按平台准备。Linux 桌面构建还应先在构建解释器中验证所选 pywebview 图形后端，见[安装指南](Installation)中的 GTK/PyGObject 自检。
 
-本版的原生构建目标如下。推送到 `main` 后，测试包可在对应 Actions 运行的 **Artifacts** 中下载；正式版本则以全部构建成功后的 Release 附件为准。
+本版的原生构建目标如下。推送到 `main` 后，全部构建成功会发布 `preview-<提交号>` 预发布版，也可在对应 Actions 运行的 **Artifacts** 中下载测试包。正式版本由 `v*` 标签触发，仓库的 **Latest** 和官网自动更新仅跟随正式版。
 
 | 构建目标 | 原生执行节点 | 发行格式 | 依赖边界 |
 | --- | --- | --- | --- |
@@ -183,18 +183,19 @@ flowchart TD
 ```
 
 - 推送 `v*` 标签是正式发布的唯一入口，如 `v0.1.7`。标签必须与 Python、前端版本一致，并指向这次推送验证的源码提交。
-- 推送到 `main` 会自动运行测试构建；手动运行也可选择版本引用（`ref`）。两种方式同样构建五个原生目标和源码归档，生成 SHA-256 校验文件，但不会创建或修改 Release，也不会更新官网版本清单。
+- 推送到 `main` 会自动构建五个原生目标和源码归档。全部成功且校验通过后，为该提交创建独立的 `preview-<提交号前 12 位>` 预发布版，六个包及各自 SHA-256 都会上传；包名包含预发布标记和提交号，便于区分测试包。预发布版明确设为非 Latest，不修改 `v*` 正式标签或官网版本清单。
+- 手动运行可选择版本引用（`ref`），同样生成五个平台包、源码归档及 SHA-256，产物保留在 Actions Artifacts 中，不自动发布 Release。
 - 测试构建不要求提前准备当前版本的发行说明；正式标签构建和发布仍会检查该版本的说明文件。
 - 五个原生构建目标和独立源码作业使用预检确认的同一个提交，Python 安装使用锁文件；ARM64 的源码依赖与图形后端另按目标环境准备。
 - 前端构建后收集第三方许可声明，再在原生构建前核验；声明随应用资源分发。
 - 包装后的 CLI 必须启动并报告预期版本，才能上传平台构建产物。
 - 每份安装包和源码归档均附带 `.sha256`。汇总作业要求五个原生包、一个源码包和六份校验文件全部存在，重新校验实际字节，并检查源码提交标识及关键文件后统一上传。
 - 测试构建的 Actions 产物名称为 `ArgusAI-版本-平台-COMMIT8` 或 `ArgusAI-版本-source-COMMIT8`，其中 `COMMIT8` 是源码提交前 8 位，便于区分同一版本号下的不同提交；包内应用版本仍来自已校验的版本元数据，不自动改为新的发布版本。平台包、源码包及各自校验文件在 Actions 中保留 14 天。
-- 下载测试包时，在仓库 **Actions → Release packages** 打开对应运行，在 **Artifacts** 中选择目标平台或源码产物。核对运行的源码提交和下载包的 SHA-256；某个作业已上传产物，不代表整轮构建已经通过。
+- 下载测试包时，可以在 **Releases** 中选择带 **Pre-release** 标记的提交版本，或在 **Actions → Release packages → Artifacts** 中选择目标平台。核对源码提交和下载包的 SHA-256；某个作业已上传产物，不代表整轮构建已经通过。
 - 连续向 `main` 推送时，较旧的 `main` 测试构建会自动取消，优先构建最新提交。正式标签构建不会被 `main` 的新推送取消。
 - 版本标签触发的五个平台与源码作业全部成功后，汇总作业才会创建正式版本发布，使用该提交中的版本说明并上传全部附件。任一构建失败都会阻止发布。
 - 已有同名正式发布版本时，标签提交和发布说明均须与验证的源码一致，才会覆盖上传附件；错误标签、草稿或说明不一致会停止发布。
-- 官网同步只在正式发布成功后执行，将生成的版本信息提交到 `main`。使用内置 `GITHUB_TOKEN` 推送时，按 GitHub 默认行为通常不会再次触发 Actions；若改用其他令牌，应重新核对触发行为。即使触发了 `main` 测试构建，也不会再次发版或更新官网版本清单。
+- 官网同步只在正式发布成功后执行，将生成的版本信息提交到 `main`。使用内置 `GITHUB_TOKEN` 推送时，按 GitHub 默认行为通常不会再次触发 Actions；若改用其他令牌，应重新核对触发行为。即使触发了 `main` 测试构建，也只会生成预发布版，不会再次发布正式版或更新官网版本清单。
 
 维护者先把版本、发布说明和代码提交到仓库，确认当前提交就是待发布源码，再推送对应标签。例如：
 
@@ -256,3 +257,31 @@ uv run --locked --group build python build.py --dry-run --jobs 2
 | macOS 签名身份不唯一或不存在 | 显式传有效 Developer ID Application 名称，或仅做临时签名构建 |
 
 更多运行期问题见[故障排查](Troubleshooting)。
+
+
+## 纯 Shell 构建
+
+桌面版保留 GUI 和命令行。`--edition shell` 生成仅供命令行使用的便携包，保留 Agent、ACP、通信渠道、代理、扫描、逆向和定时任务使用的业务模块；不包含 pywebview、桌面前端和桌宠素材。浏览器自动化仍按原有方式配置浏览器及运行时。
+
+```powershell
+uv run --locked --group build python build.py --edition shell --output-dir build/shell --jobs 6
+```
+
+在目标系统上运行：Windows 输出 ZIP，macOS 和 Linux 输出 tar.gz，并附带 SHA-256 文件。可执行文件为 `ArgusAI-shell.exe`（Windows）或 `ArgusAI-shell`（macOS/Linux）。Shell 构建不运行前端构建；当前构建环境仍使用项目共用依赖。默认不启用 UPX。
+
+```powershell
+.\ArgusAI-shell.exe version --json
+.\ArgusAI-shell.exe chat
+.\ArgusAI-shell.exe ai --help
+.\ArgusAI-shell.exe channels --help
+```
+
+Shell 版不支持 `--gui`、桌面安装器和 app bundle。`update --check` 查询正式版本；`update --download` 只下载并校验同平台 Shell 包。下载后停止运行中的 Shell 进程，将归档解压到新目录，继续使用原数据目录。它使用独立更新缓存，不会复用桌面安装器。正式 tag 和 main 预发布流水线均构建桌面版与 Shell 版；预发布包不会进入正式更新源。
+
+打包后可运行本地功能自检。工作目录必须是新目录，自检在其中保存隔离配置和结果，不读取个人端点：
+
+```powershell
+uv run --locked --group build python scripts/packaging/smoke_shell.py build/shell/ArgusAI-shell.dist/ArgusAI-shell.exe --work-dir build/shell-smoke-01
+```
+
+该自检使用回环 HTTP 服务和模拟 AI 端点，覆盖对话、扫描报告与任务管理；不能替代真实模型、通信平台账号和外部 ACP 程序的联调。
